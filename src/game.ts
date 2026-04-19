@@ -8,40 +8,38 @@ export class GameEngine {
 
   constructor(size: Difficulty) {
     this.size = size;
-    this.board = this.createEmptyBoard(size);
-    this.emptyPos = { r: 0, c: 0 };
+    this.board = this.createOrderedBoard(size);
+    this.emptyPos = { r: size - 1, c: size - 1 };
     this.shuffle();
   }
 
-  private createEmptyBoard(size: Difficulty): Board {
+  private createOrderedBoard(size: Difficulty): Board {
     const board: Board = [];
+    let tileIdx = 1;
     for (let r = 0; r < size; r++) {
       board[r] = [];
       for (let c = 0; c < size; c++) {
-        board[r][c] = null;
+        if (r === size - 1 && c === size - 1) {
+          board[r][c] = null;
+        } else {
+          board[r][c] = tileIdx++;
+        }
       }
     }
     return board;
   }
 
   private shuffle() {
-    const size = this.size;
-    const tiles: number[] = [];
-    for (let i = 1; i < size * size; i++) {
-      tiles.push(i);
-    }
-
-    let tileIdx = 0;
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (tileIdx < tiles.length) {
-          this.board[r][c] = tiles[tileIdx++];
-        } else {
+    // Ensure emptyPos is correctly set to the null tile position
+    for (let r = 0; r < this.size; r++) {
+      for (let c = 0; c < this.size; c++) {
+        if (this.board[r][c] === null) {
           this.emptyPos = { r, c };
         }
       }
     }
 
+    // Perform random legal moves from the ordered state
     for (let i = 0; i < 200; i++) {
       const moves = this.getValidMoves();
       const move = moves[Math.floor(Math.random() * moves.length)];
@@ -81,6 +79,7 @@ export class GameEngine {
 
     if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
       this.swap(this.emptyPos.r, this.emptyPos.c, r, c);
+      this.moves++;
       return true;
     }
     return false;

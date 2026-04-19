@@ -45,6 +45,7 @@ const App = () => {
     else if (key.rightArrow || input === 'l') setCursor(prev => ({ r: prev.r, c: Math.min(engine.size - 1, prev.c + 1) }));
     else if (input === ' ') {
       if (engine.tryMove(cursor.r, cursor.c)) {
+        // Use a shallow copy to ensure we have a new object for React to detect change
         const updatedEngine = Object.assign(Object.create(Object.getPrototypeOf(engine)), engine);
         setEngine(updatedEngine);
         if (updatedEngine.checkWin()) {
@@ -64,25 +65,28 @@ const App = () => {
       
       <Box flexDirection="column" marginTop={1} borderStyle="round" borderColor="white">
         {engine.board.map((row, r) => (
-          <Box key={r} flexDirection="row">
+          <Box key={`row-${r}`} flexDirection="row">
             {row.map((cell, c) => {
               const isCursor = cursor.r === r && cursor.c === c;
               const isEmpty = cell === null;
               
-              const bgColor = isEmpty ? "white" : "green";
+              const bgColor = isCursor ? "green" : (isEmpty ?  "white" : "blue");
               const textColor = isEmpty ? "gray" : "black";
 
               return (
                 <Box
-                  key={c} 
-                  borderStyle={isCursor ? "double" : "single"}
+                  key={`cell-${r}-${c}`}
                   borderColor={isCursor ? "yellow" : "white"}
                   backgroundColor={bgColor}
                   paddingX={3}
                   paddingY={1}
                 >
                   <Text color={textColor}>
-                    {isEmpty ? " " : cell.toString()}
+                    {isEmpty
+                        ? (engine.size > 3 ? "  "  : " ")
+                        : engine.size > 3
+                          ? cell.toString().padStart(2, '0')
+                          : cell.toString()}
                   </Text>
                 </Box>
               );
