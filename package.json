@@ -1,0 +1,18 @@
+{
+  "name": "huarongdao-tui",
+  "version": "1.0.0",
+  "description": "A sliding puzzle TUI game",
+  "main": "src/index.tsx",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.tsx"
+  },
+  "dependencies": {
+    "ink": "^7.0.1",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.0.0"
+  }
+}
