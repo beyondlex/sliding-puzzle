@@ -8,6 +8,7 @@
     "start": "bun run src/index.tsx"
   },
   "dependencies": {
+    "@zenobius/ink-mouse": "^1.0.3",
     "ink": "^7.0.1",
     "react": "^19.2.0"
   },
